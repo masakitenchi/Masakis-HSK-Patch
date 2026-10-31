@@ -1,0 +1,97 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MechanitorRelay"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BasicMechtech</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SchoolCenter"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ExpandedBandNode"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BasicMechtech</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>160</Steel>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <ElectronicComponents>8</ElectronicComponents>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SchoolClassroom"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_B1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SchoolLibrary"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_B2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Cloth>10</Cloth>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_PracticalClassroom"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <Bronze>20</Bronze>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SchoolGarden"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Food_Plants_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>30</WoodLog>
+        <ComponentMedieval>4</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ActivityYard"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>40</WoodLog>
+        <Cloth>10</Cloth>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,35 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_OilDerrick"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Oil_Industry_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_BoosterPump"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Oil_Industry_C1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedBoosterPump"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Oil_Industry_C2</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_OilDerrick"]/comps/li/productions/li[id="chemfuel"]</xpath>
+    <value Merge="true">
+      <product>OilBarrel</product>
+      <inputs DeepReplace="true" Inherit="False"/>
+    </value>
+  </Operation>
+<Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_OilDerrick"]</xpath><value Merge="true"><description>An oil well that extracts crude oil. The oil must be refined separately into fuels.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_BoosterPump"]</xpath><value Merge="true"><description>Additional pumps increase crude oil output by 50%.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedBoosterPump"]</xpath><value Merge="true"><description>High-pressure pumps and controls double crude oil output.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostTypeDef[defName="DreamsOutposts_Drilling"]</xpath><value Merge="true"><description>An outpost that extracts crude oil. Output depends on construction speed. Refine the oil separately into usable fuels.</description></value></Operation></Patch>

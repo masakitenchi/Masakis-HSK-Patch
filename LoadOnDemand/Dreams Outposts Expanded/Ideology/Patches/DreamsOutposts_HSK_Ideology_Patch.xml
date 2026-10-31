@@ -1,0 +1,18 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CulturalCenter"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Art_A1</li>
+        <li>ComplexFurniture</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Cloth>30</Cloth>
+        <GoldBar>5</GoldBar>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+</Patch>

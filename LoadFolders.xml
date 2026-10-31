@@ -30,6 +30,13 @@
 		<li IfModActive="jangodsoul.simplestorage">LoadOnDemand/Simple Storage</li>
 		<li IfModActive="fxz.ratkinanomaly.update">LoadOnDemand/RatKinAnomalyPlus</li>
 		<li IfModActive="ludeon.rimworld.anomaly">LoadOnDemand/Anomaly</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK">LoadOnDemand/Dreams Outposts Expanded/Common</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.biotech">LoadOnDemand/Dreams Outposts Expanded/Biotech</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.ideology">LoadOnDemand/Dreams Outposts Expanded/Ideology</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.anomaly">LoadOnDemand/Dreams Outposts Expanded/Anomaly</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,dubwise.rimefeller">LoadOnDemand/Dreams Outposts Expanded/Rimefeller</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,vitech.hcskwood">LoadOnDemand/Dreams Outposts Expanded/Wood</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,vitech.materialsscience">LoadOnDemand/Dreams Outposts Expanded/MaterialsScience</li>
 	</v1.6>
 	<v1.7>
 		<li>/</li>
@@ -47,5 +54,12 @@
 		<li IfModActive="fxz.ratkinanomaly.update">LoadOnDemand/RatKinAnomalyPlus</li>
 		<li IfModActive="ludeon.rimworld.anomaly">LoadOnDemand/Anomaly</li>
 		<li IfModActive="smashphil.vehicleframework">LoadOnDemand/SmallCartDoors/1.7</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK">LoadOnDemand/Dreams Outposts Expanded/Common</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.biotech">LoadOnDemand/Dreams Outposts Expanded/Biotech</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.ideology">LoadOnDemand/Dreams Outposts Expanded/Ideology</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.anomaly">LoadOnDemand/Dreams Outposts Expanded/Anomaly</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,dubwise.rimefeller">LoadOnDemand/Dreams Outposts Expanded/Rimefeller</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,vitech.hcskwood">LoadOnDemand/Dreams Outposts Expanded/Wood</li>
+		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,vitech.materialsscience">LoadOnDemand/Dreams Outposts Expanded/MaterialsScience</li>
 	</v1.7>
 </loadFolders>

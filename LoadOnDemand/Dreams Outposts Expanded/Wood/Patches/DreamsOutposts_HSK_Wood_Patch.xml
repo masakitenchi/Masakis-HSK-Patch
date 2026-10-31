@@ -1,0 +1,23 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_LoggingCamp"]/comps/li/productions/li[id="wood"]</xpath>
+    <value Merge="true">
+      <product>PineLog</product>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_WoodPowerGenerator"]/comps/li[@Class="DreamsOutposts.OutpostFacilityCompProperties_PowerGenerator"]</xpath>
+    <value Merge="true">
+      <fuel>PineLog</fuel>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AutomaticReactor"]/comps/li/productions/li[id="automaticChemfuel"]</xpath>
+    <value Merge="true">
+      <inputs DeepReplace="true" Inherit="False">
+        <PineLog>3</PineLog>
+      </inputs>
+    </value>
+  </Operation>
+</Patch>

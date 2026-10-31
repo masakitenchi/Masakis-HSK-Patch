@@ -1,0 +1,19 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_BioferritePowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BioferriteGenerator</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>50</Steel>
+        <Bioferrite>100</Bioferrite>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <Shard>1</Shard>
+        <Mechanism>4</Mechanism>
+        <ElectronicComponents>4</ElectronicComponents>
+      </buildCost>
+    </value>
+  </Operation>
+</Patch>

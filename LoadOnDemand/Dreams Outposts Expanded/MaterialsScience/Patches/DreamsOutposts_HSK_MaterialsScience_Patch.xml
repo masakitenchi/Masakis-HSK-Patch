@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MedicineWorkshop"]/comps/li/productions/li[id="medicine"]</xpath>
+    <value Merge="true">
+      <inputs DeepReplace="true" Inherit="False">
+        <IsopropylAlcohol>3</IsopropylAlcohol>
+        <MedicineHerbal>5</MedicineHerbal>
+        <aloe>2</aloe>
+        <RawCotton>10</RawCotton>
+        <Bandagekit>4</Bandagekit>
+      </inputs>
+    </value>
+  </Operation>
+</Patch>

@@ -1,0 +1,1010 @@
+<?xml version='1.0' encoding='utf-8'?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_RangerCamp"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Animal_A1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MiningPlant"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Mining_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Farm"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Food_Plants_A1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_LoggingCamp"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_OilDerrick"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BiofuelRefining</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_NeutroamineCollector"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Drugs_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_TownCenter"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AutomationHub"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_PowerHub"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Electricity</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_TrainingBase"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Watchtower"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Fortification_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>100</WoodLog>
+        <BlocksGranite>40</BlocksGranite>
+        <ComponentMedieval>10</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_TemporaryDefenses"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Fortification_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Fortifications"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Fortification_B2</li>
+        <li>Metals_C1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>160</Steel>
+        <BlocksGranite>80</BlocksGranite>
+        <WoodLog>80</WoodLog>
+        <ComponentIndustrial>15</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MortarEmplacement"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Mortars</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>150</Steel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>5</Mechanism>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AmmunitionDump"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Mortars</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <Mechanism>2</Mechanism>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_TrappingPens"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Animal_A2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>150</WoodLog>
+        <Bronze>40</Bronze>
+        <ComponentMedieval>12</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_RareAnimalTrackingCenter"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Animal_C1</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>180</Steel>
+        <Electronics>4</Electronics>
+        <Mechanism>3</Mechanism>
+        <ComponentIndustrial>14</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_OreSortingStation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Mining_C1</li>
+        <li>Metals_C1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>4</Mechanism>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedOreSortingStation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>DeepDrilling</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>240</Steel>
+        <ComponentIndustrial>20</ComponentIndustrial>
+        <Mechanism>8</Mechanism>
+        <Electronics>8</Electronics>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_IrrigationSystem"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Cultivation_C1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <Steel>30</Steel>
+        <ComponentIndustrial>8</ComponentIndustrial>
+        <Mechanism>2</Mechanism>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedIrrigationSystem"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Hydroponics</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>220</Steel>
+        <ElectronicComponents>6</ElectronicComponents>
+        <Mechanism>6</Mechanism>
+        <ComponentIndustrial>15</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MechanizedLoggingStation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Electricity</li>
+        <li>Craft_0</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>110</Steel>
+        <Mechanism>5</Mechanism>
+        <ComponentIndustrial>10</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedLoggingStation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Metals_C2</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>240</Steel>
+        <Mechanism>8</Mechanism>
+        <ElectronicComponents>6</ElectronicComponents>
+        <ComponentIndustrial>20</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_BoosterPump"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BiofuelRefining</li>
+        <li>Electricity</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>160</Steel>
+        <Mechanism>5</Mechanism>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedBoosterPump"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Chemistry_C3</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>340</Steel>
+        <AdvMechanism>4</AdvMechanism>
+        <Electronics>8</Electronics>
+        <ComponentIndustrial>20</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ChemicalPurifier"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Chemistry_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>120</Steel>
+        <Glass>20</Glass>
+        <Rubber>20</Rubber>
+        <Mechanism>2</Mechanism>
+        <ComponentIndustrial>10</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedChemicalPurifier"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Chemistry_C3</li>
+        <li>Drugs_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <FerrosiliconAlloy>160</FerrosiliconAlloy>
+        <Glass>40</Glass>
+        <Plastic>30</Plastic>
+        <AdvMechanism>4</AdvMechanism>
+        <Electronics>6</Electronics>
+        <ComponentIndustrial>16</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ComponentsWorkshop"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+        <li>Metals_C1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>160</Steel>
+        <Mechanism>6</Mechanism>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedComponentsWorkshop"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Components_D1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>180</Steel>
+        <SteelBar>60</SteelBar>
+        <Mechanism>6</Mechanism>
+        <Electronics>8</Electronics>
+        <ComponentIndustrial>20</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MedicineWorkshop"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>MedicineProduction</li>
+        <li>Chemistry_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <FerrosiliconAlloy>120</FerrosiliconAlloy>
+        <Glass>40</Glass>
+        <Rubber>30</Rubber>
+        <Mechanism>4</Mechanism>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CompactMiningMachine"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>DeepDrilling</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>120</Steel>
+        <Mechanism>6</Mechanism>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <ElectronicComponents>4</ElectronicComponents>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AutomaticReactor"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>BiofuelRefining</li>
+        <li>Electricity</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>80</Steel>
+        <Glass>30</Glass>
+        <Mechanism>4</Mechanism>
+        <ComponentIndustrial>8</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ChemicalCollectionDevice"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Drugs_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>50</Steel>
+        <Glass>30</Glass>
+        <Rubber>20</Rubber>
+        <Mechanism>4</Mechanism>
+        <ElectronicComponents>4</ElectronicComponents>
+        <ComponentIndustrial>8</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_DeepPlasteelDrill"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>DeepDrilling</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <SteelBar>30</SteelBar>
+        <Electronics>6</Electronics>
+        <Mechanism>6</Mechanism>
+        <ComponentIndustrial>15</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_PreciousMetalSeparator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>DeepDrilling</li>
+        <li>Metals_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>80</Steel>
+        <Glass>20</Glass>
+        <Electronics>6</Electronics>
+        <Mechanism>4</Mechanism>
+        <ComponentSpacer>4</ComponentSpacer>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CottonGreenhouse"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Hydroponics</li>
+        <li>Fabric_Plants_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>130</Steel>
+        <Glass>50</Glass>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <Mechanism>3</Mechanism>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdaptiveMiningMachine"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>GroundPenetratingScanner</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>140</Steel>
+        <SteelBar>40</SteelBar>
+        <Electronics>12</Electronics>
+        <AdvMechanism>6</AdvMechanism>
+        <ComponentSpacer>8</ComponentSpacer>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AutomaticAirdropper"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>TransportPod</li>
+        <li>MicroelectronicsBasics</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>160</Steel>
+        <Mechanism>6</Mechanism>
+        <ElectronicComponents>6</ElectronicComponents>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_IntelligentAirdropper"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>TransportPod</li>
+        <li>Electronics_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>300</Steel>
+        <AdvMechanism>6</AdvMechanism>
+        <Electronics>12</Electronics>
+        <ComponentIndustrial>24</ComponentIndustrial>
+        <ComponentSpacer>4</ComponentSpacer>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_WoodPowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Generators_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <Mechanism>4</Mechanism>
+        <ComponentIndustrial>10</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ChemfuelPowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Generators_C3</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>110</Steel>
+        <Mechanism>6</Mechanism>
+        <ElectronicComponents>4</ElectronicComponents>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_GeothermalPowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>GeothermalPower</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>200</Steel>
+        <ReinforcedConcrete>60</ReinforcedConcrete>
+        <Rubber>40</Rubber>
+        <Electronics>12</Electronics>
+        <Mechanism>8</Mechanism>
+        <ComponentIndustrial>20</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_WatermillPowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>WatermillGenerator</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>180</WoodLog>
+        <Steel>80</Steel>
+        <Mechanism>6</Mechanism>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SolarPowerGenerator"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>SolarPanels</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <Glass>85</Glass>
+        <ReinforcedConcrete>8</ReinforcedConcrete>
+        <ElectronicComponents>8</ElectronicComponents>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ResearchStation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_B1</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedResearchApparatus"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_C2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>120</Steel>
+        <Plastic>80</Plastic>
+        <Rubber>50</Rubber>
+        <Electronics>10</Electronics>
+        <ComponentIndustrial>15</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SterileAnalysisApparatus"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>MultiAnalyzer</li>
+        <li>SterileMaterials</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <FerrosiliconAlloy>100</FerrosiliconAlloy>
+        <Glass>40</Glass>
+        <Plastic>30</Plastic>
+        <Electronics>12</Electronics>
+        <SilverBar>30</SilverBar>
+        <ComponentIndustrial>15</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Waystation"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Storage_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Bronze>20</Bronze>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdventurerCamp"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>ComplexFurniture</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Cloth>40</Cloth>
+        <Leather_Plain>20</Leather_Plain>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Inn"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>ComplexFurniture</li>
+        <li>Food_B1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>100</WoodLog>
+        <Cloth>40</Cloth>
+        <ComponentMedieval>10</ComponentMedieval>
+        <MealSimple>20</MealSimple>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_LuxuryHotel"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Tables_C1</li>
+        <li>Food_B4</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>150</WoodLog>
+        <Cloth>80</Cloth>
+        <Glass>20</Glass>
+        <SilverBar>10</SilverBar>
+        <ComponentIndustrial>12</ComponentIndustrial>
+        <MealLavish>30</MealLavish>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_Slaughterhouse"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Food_B3</li>
+        <li>Animal_A2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <Mechanism>4</Mechanism>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <WoodLog>80</WoodLog>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ShootingRange"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Machining</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Steel>20</Steel>
+        <WoodLog>60</WoodLog>
+        <ComponentIndustrial>4</ComponentIndustrial>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MeleeTrainingGround"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_B1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <Bronze>20</Bronze>
+        <WoodLog>50</WoodLog>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ConstructionTrainingYard"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <BlocksGranite>40</BlocksGranite>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MiningTrainingGround"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Mining_B1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>40</WoodLog>
+        <Bronze>30</Bronze>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CookingSchool"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Food_00</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <BlocksGranite>20</BlocksGranite>
+        <Bronze>10</Bronze>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AgriculturalTrainingPlot"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Food_Plants_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>40</WoodLog>
+        <Bronze>10</Bronze>
+        <ComponentMedieval>4</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AnimalTrainingPens"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Animal_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Leather_Plain>10</Leather_Plain>
+        <ComponentMedieval>6</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CraftingWorkshop"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Craft_0</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>60</WoodLog>
+        <Bronze>20</Bronze>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ArtStudio"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Art_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>40</WoodLog>
+        <Cloth>10</Cloth>
+        <Bronze>10</Bronze>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MedicalTrainingRoom"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Medicine_A1</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>50</WoodLog>
+        <Cloth>20</Cloth>
+        <Bandagekit>10</Bandagekit>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_SocialTrainingHall"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>ComplexFurniture</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>50</WoodLog>
+        <Cloth>10</Cloth>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AcademicTrainingRoom"]</xpath>
+    <value Merge="true">
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Research_table_B2</li>
+      </researchPrerequisites>
+      <buildCost DeepReplace="true" Inherit="False">
+        <WoodLog>80</WoodLog>
+        <Cloth>10</Cloth>
+        <ComponentMedieval>8</ComponentMedieval>
+      </buildCost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MiningPlant"]/comps/li/productions/li[id="mineral"]</xpath>
+    <value Merge="true">
+      <defaultProduct>Iron</defaultProduct>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdaptiveMiningMachine"]/comps/li/productions/li[id="adaptiveMineral"]</xpath>
+    <value Merge="true">
+      <defaultProduct>Iron</defaultProduct>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CompactMiningMachine"]/comps/li/productions/li[id="automaticSteel"]</xpath>
+    <value Merge="true">
+      <product>Iron</product>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CottonGreenhouse"]/comps/li/productions/li[id="automaticCloth"]</xpath>
+    <value Merge="true">
+      <product>RawCotton</product>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ComponentsWorkshop"]/comps/li/productions/li[id="components"]</xpath>
+    <value Merge="true">
+      <requiredSkillLevel>3</requiredSkillLevel>
+      <inputs DeepReplace="true" Inherit="False">
+        <Steel>3</Steel>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedComponentsWorkshop"]/comps/li/productions/li[id="advancedComponents"]</xpath>
+    <value Merge="true">
+      <requiredSkillLevel>9</requiredSkillLevel>
+      <inputs DeepReplace="true" Inherit="False">
+        <SteelBar>3</SteelBar>
+        <SilverBar>1</SilverBar>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_MedicineWorkshop"]/comps/li/productions/li[id="medicine"]</xpath>
+    <value Merge="true">
+      <requiredSkill>Medicine</requiredSkill>
+      <requiredSkillLevel>10</requiredSkillLevel>
+      <inputs DeepReplace="true" Inherit="False">
+        <Neutroamine>2</Neutroamine>
+        <MedicineHerbal>6</MedicineHerbal>
+        <Paraffins>10</Paraffins>
+        <SyntheticFibers>2</SyntheticFibers>
+        <Plastic>10</Plastic>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_NeutroamineCollector"]/comps/li/productions/li[id="neutroamine"]</xpath>
+    <value Merge="true">
+      <inputs DeepReplace="true" Inherit="False">
+        <NeutroPetals>8</NeutroPetals>
+        <Hypericum>2</Hypericum>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ChemicalCollectionDevice"]/comps/li/productions/li[id="automaticNeutroamine"]</xpath>
+    <value Merge="true">
+      <inputs DeepReplace="true" Inherit="False">
+        <NeutroPetals>8</NeutroPetals>
+        <Hypericum>2</Hypericum>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AutomaticReactor"]/comps/li/productions/li[id="automaticChemfuel"]</xpath>
+    <value Merge="true">
+      <inputs DeepReplace="true" Inherit="False">
+        <WoodLog>3</WoodLog>
+      </inputs>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[@Name="DreamsOutposts_OutpostBase"]/levels/li[2]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <WoodLog>30</WoodLog>
+        <ComponentMedieval>6</ComponentMedieval>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[@Name="DreamsOutposts_OutpostBase"]/levels/li[3]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <Steel>50</Steel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>2</Mechanism>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[@Name="DreamsOutposts_OutpostBase"]/levels/li[4]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <ComponentIndustrial>18</ComponentIndustrial>
+        <ElectronicComponents>4</ElectronicComponents>
+        <Mechanism>4</Mechanism>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[defName="DreamsOutposts_Town"]/levels/li[2]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <WoodLog>30</WoodLog>
+        <ComponentMedieval>6</ComponentMedieval>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[defName="DreamsOutposts_Town"]/levels/li[3]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <Steel>50</Steel>
+        <ComponentIndustrial>10</ComponentIndustrial>
+        <Mechanism>2</Mechanism>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/DreamsOutposts.OutpostTypeDef[defName="DreamsOutposts_Town"]/levels/li[4]</xpath>
+    <value Merge="true">
+      <cost DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <ComponentIndustrial>18</ComponentIndustrial>
+        <ElectronicComponents>4</ElectronicComponents>
+        <Mechanism>4</Mechanism>
+      </cost>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="DreamsOutposts_RemotePowerReceiver"]</xpath>
+    <value Merge="true">
+      <costList DeepReplace="true" Inherit="False">
+        <Steel>100</Steel>
+        <CopperBar>40</CopperBar>
+        <ElectronicComponents>8</ElectronicComponents>
+        <Electronics>4</Electronics>
+        <ComponentIndustrial>12</ComponentIndustrial>
+      </costList>
+      <researchPrerequisites DeepReplace="true" Inherit="False">
+        <li>Electronics_C2</li>
+        <li>Electrical_engineering_C2</li>
+      </researchPrerequisites>
+    </value>
+  </Operation>
+<Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_ComponentsWorkshop"]</xpath><value Merge="true"><label>fastener workshop</label><description>A workshop that turns steel into threaded fasteners.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_AdvancedComponentsWorkshop"]</xpath><value Merge="true"><label>self-sealing fastener workshop</label><description>A precision workshop that manufactures self-sealing fasteners from abrasion-resistant steel and silver alloy.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CompactMiningMachine"]</xpath><value Merge="true"><description>A compact autonomous mining machine that extracts iron ore without resident workers.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_CottonGreenhouse"]</xpath><value Merge="true"><description>A greenhouse that continuously grows raw cotton. The harvest must be processed separately into cloth.</description></value></Operation><Operation Class="SK.PatchOperationReplaceExtended"><xpath>Defs/DreamsOutposts.OutpostFacilityDef[defName="DreamsOutposts_NeutroamineCollector"]</xpath><value Merge="true"><description>A chemical facility that refines supplied neutro petals and St. John's wort into neutroamine.</description></value></Operation></Patch>

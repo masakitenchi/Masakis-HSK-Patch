@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='utf-8'?>
+<LanguageData>
+  <DreamsOutposts_ComponentsWorkshop.label>紧固件工坊</DreamsOutposts_ComponentsWorkshop.label>
+  <DreamsOutposts_ComponentsWorkshop.description>将钢材加工成螺纹紧固件的工坊。</DreamsOutposts_ComponentsWorkshop.description>
+  <DreamsOutposts_AdvancedComponentsWorkshop.label>自密封紧固件工坊</DreamsOutposts_AdvancedComponentsWorkshop.label>
+  <DreamsOutposts_AdvancedComponentsWorkshop.description>使用耐磨钢和银合金制造自密封紧固件的精密工坊。</DreamsOutposts_AdvancedComponentsWorkshop.description>
+  <DreamsOutposts_CompactMiningMachine.description>无需驻员操作、持续开采铁矿石的小型自动采矿机。</DreamsOutposts_CompactMiningMachine.description>
+  <DreamsOutposts_CottonGreenhouse.description>持续种植并收获原棉的机械化温室。原棉仍需另外纺织成布。</DreamsOutposts_CottonGreenhouse.description>
+  <DreamsOutposts_NeutroamineCollector.description>消耗库存中的中性胺花瓣和贯叶连翘，提炼中性胺的化工设施。</DreamsOutposts_NeutroamineCollector.description>
+</LanguageData>

@@ -1,11 +1,13 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <Version Condition="'$(Version)' == ''">1.7</Version>
+    <TargetFramework Condition="'$(Version)' != '1.7'">net48</TargetFramework>
+    <TargetFramework Condition="'$(Version)' == '1.7'">net10.0</TargetFramework>
     <OutputType>Library</OutputType>
     <RuntimeIdentifiers>win;linux</RuntimeIdentifiers>
     <LangVersion>preview</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <Version Condition="'$(Version)' == ''">1.6</Version>
     <OutputPath>..\v$(Version)\Assemblies\</OutputPath>
     <AssemblyTitle>Core_SK_Patch</AssemblyTitle>
     <Product>Main</Product>
@@ -26,10 +28,15 @@
   <PropertyGroup Condition="'$(Version)' == '1.5'">
     <DefineConstants>$(DefineConstants);RW_1_5</DefineConstants>
   </PropertyGroup>
+  <PropertyGroup>
+    <RimWorldReferenceVersion Condition="'$(Version)' == '1.6'">1.6.*</RimWorldReferenceVersion>
+    <RimWorldReferenceVersion Condition="'$(Version)' == '1.7'">1.7.4990-unstable</RimWorldReferenceVersion>
+  </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Publicizer" Version="2" />
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(Version).*" />
-    <PackageReference Include="Lib.Harmony" Version="2.3.*" ExcludeAssets="runtime" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="2.4.*" ExcludeAssets="runtime" Condition="'$(Version)' == '1.6'" />
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" Condition="'$(Version)' == '1.7'" />
   </ItemGroup>
   <ItemGroup>
     <Publicize Include="Assembly-CSharp" />
@@ -51,7 +58,7 @@
     <!-- Fishing and water-body APIs are provided by Odyssey in RimWorld 1.6. -->
     <Compile Remove="Patches\Patch_TerraformWaterFish.cs" />
   </ItemGroup>
-  <ItemGroup Condition="'$(Version)' == '1.6'">
+  <ItemGroup Condition="'$(Version)' != '1.5'">
     <Compile Remove="Patches\Patch_GrowZoneMinfertility.cs" />
     <Compile Remove="Patches\SpecialDisplayStatsPatch.cs" />
   </ItemGroup>

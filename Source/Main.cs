@@ -201,8 +201,10 @@ public class Main : Mod
     private bool TryLoadCompatAssembly(string name, out Assembly assembly)
     {
         assembly = null;
-        //DirectoryInfo locationInfo = new DirectoryInfo(this.Content.RootDir).GetDirectories("\\AssembliesCompat").FirstOrFallback(null);
-        FileInfo assemblyFile = new DirectoryInfo(this.Content.RootDir).GetDirectories(Path.Combine("v" + VersionControl.CurrentVersionStringWithoutBuild, "AssembliesCompat"))?.FirstOrDefault()?.GetFiles(name + ".dll")?.FirstOrDefault();
+        // Use the same folder precedence and version fallback as the mod's XML and assemblies.
+        FileInfo assemblyFile = Content.foldersToLoadDescendingOrder
+            .Select(folder => new FileInfo(Path.Combine(folder, "AssembliesCompat", name + ".dll")))
+            .FirstOrDefault(file => file.Exists);
         if (assemblyFile is not null)
         {
             byte[] rawAssembly = File.ReadAllBytes(assemblyFile.FullName);

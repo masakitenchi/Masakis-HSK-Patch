@@ -46,5 +46,6 @@
 		<li IfModActive="jangodsoul.simplestorage">LoadOnDemand/Simple Storage</li>
 		<li IfModActive="fxz.ratkinanomaly.update">LoadOnDemand/RatKinAnomalyPlus</li>
 		<li IfModActive="ludeon.rimworld.anomaly">LoadOnDemand/Anomaly</li>
+		<li IfModActive="smashphil.vehicleframework">LoadOnDemand/SmallCartDoors/1.7</li>
 	</v1.7>
 </loadFolders>

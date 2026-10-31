@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Core_SK_Patch.SmallCartDoors</AssemblyName>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <VehicleFrameworkAssemblyPath Condition="'$(VehicleFrameworkAssemblyPath)' == ''">$(MSBuildThisFileDirectory)../../../1.6HSK载具框架/1.6/Assemblies/Vehicles.dll</VehicleFrameworkAssemblyPath>
+    <SmashToolsAssemblyPath Condition="'$(SmashToolsAssemblyPath)' == ''">$(MSBuildThisFileDirectory)../../../1.6HSK载具框架/1.6/Assemblies/SmashTools.dll</SmashToolsAssemblyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="1.7.4990-unstable" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" />
+    <Reference Include="Vehicles"><HintPath>$(VehicleFrameworkAssemblyPath)</HintPath><Private>false</Private></Reference>
+    <Reference Include="SmashTools"><HintPath>$(SmashToolsAssemblyPath)</HintPath><Private>false</Private></Reference>
+  </ItemGroup>
+</Project>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="PatchOperationFindMod">
+    <mods>
+      <li>Early Vehicle Parts</li>
+    </mods>
+    <match Class="PatchOperationFindMod">
+      <mods>
+        <li>Simply Wheel Barrow (Vehicle)</li>
+      </mods>
+      <match Class="SK.PatchOperationReplaceExtended">
+        <!-- Stuff supplies the construction effect for these wooden vehicles. -->
+        <xpath>Defs/Vehicles.VehicleBuildDef[defName="MWB_WheelBarrowBluePrint" or defName="MWB_WheelBarrowLargeBluePrint"]</xpath>
+        <value>
+          <constructEffect IsNull="True" />
+        </value>
+      </match>
+    </match>
+  </Operation>
+</Patch>

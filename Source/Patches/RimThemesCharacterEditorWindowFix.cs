@@ -15,8 +15,6 @@ public static class RimThemesCharacterEditorWindowFix
 {
     private const string CharacterEditorPackageId = "void.charactereditor";
     private const string CharacterEditorWindowType = "CharacterEditor.CEditor+EditorUI";
-    private const string RimThemesPrefix =
-        "aRandomKiwi.RimThemes.WindowStackOnGUI_Patch:Prefix";
 
     static RimThemesCharacterEditorWindowFix()
     {
@@ -25,7 +23,7 @@ public static class RimThemesCharacterEditorWindowFix
             return;
         }
 
-        MethodInfo target = AccessTools.Method(RimThemesPrefix);
+        MethodInfo target = FindRimThemesPrefix();
         MethodInfo prefix = AccessTools.Method(
             typeof(RimThemesCharacterEditorWindowFix),
             nameof(AllowCharacterEditorWindow));
@@ -47,6 +45,30 @@ public static class RimThemesCharacterEditorWindowFix
         return ModsConfig.IsActive("skyarkhangel.rimthemeslite") ||
                ModsConfig.IsActive("arandomkiwi.rimthemes") ||
                ModsConfig.IsActive("arandomkiwi.rimthemes_steam");
+    }
+
+    private static MethodInfo FindRimThemesPrefix()
+    {
+        foreach (string typeName in new[]
+                 {
+                     "RimThemesLite.WindowStackOnGUI_Patch",
+                     "aRandomKiwi.RimThemes.WindowStackOnGUI_Patch"
+                 })
+        {
+            var type = AccessTools.TypeByName(typeName);
+            if (type == null)
+            {
+                continue;
+            }
+
+            MethodInfo method = AccessTools.Method(type, "Prefix", new[] { typeof(Window) });
+            if (method != null && method.IsStatic && method.ReturnType == typeof(bool))
+            {
+                return method;
+            }
+        }
+
+        return null;
     }
 
     private static bool AllowCharacterEditorWindow(

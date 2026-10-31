@@ -50,6 +50,8 @@
     <Compile Remove="LifterHaulingRepair\**" />
     <Compile Remove="StatPart\StatPart_Upgradeable.cs" />
     <Compile Remove="Patches\RimThemesCharacterEditorWindowFix.cs" />
+    <Compile Remove="Patches\SomeThingsFloatFishTrapCompat.cs" />
+    <Compile Remove="SomeThingsFloatCompat\**" />
     <Compile Remove="ResearchReinvented\**" />
     <Compile Remove="RimThemesCharacterEditorCompat\**" />
     <Compile Remove="AnomalyCompat\**" />

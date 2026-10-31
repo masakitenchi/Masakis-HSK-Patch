@@ -11,4 +11,6 @@
 	<CoreSK_LogAllPatchOperations>Log all matched patch operations</CoreSK_LogAllPatchOperations>
 	<CoreSK_LogAllPatchOperationsTip>After this is enabled and the game is restarted, the setting should turn itself off automatically.</CoreSK_LogAllPatchOperationsTip>
 	<CoreSK_ErrorChecks>Debug only: check duplicate comps and other errors</CoreSK_ErrorChecks>
+	<CoreSK_AutoSaveBeforeRaid>Auto-save before raids</CoreSK_AutoSaveBeforeRaid>
+	<CoreSK_AutoSaveBeforeRaidTip>Create an autosave immediately before each raid incident executes, so a bad raid can be reloaded from just before it started.</CoreSK_AutoSaveBeforeRaidTip>
 </LanguageData>

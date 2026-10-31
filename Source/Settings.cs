@@ -13,6 +13,7 @@ public class Settings : ModSettings
     public static bool AllowTamingDownedAnimals;
     public static bool SOS2LifeSupportAutoWater = true;
     public static bool SuppressSOS2Messages;
+    public static bool AutoSaveBeforeRaid;
 
 
     public override void ExposeData()
@@ -28,5 +29,6 @@ public class Settings : ModSettings
         Scribe_Values.Look(ref AllowTamingDownedAnimals, nameof(AllowTamingDownedAnimals), false);
         Scribe_Values.Look(ref SOS2LifeSupportAutoWater, nameof(SOS2LifeSupportAutoWater), true);
         Scribe_Values.Look(ref SuppressSOS2Messages, nameof(SuppressSOS2Messages), false);
+        Scribe_Values.Look(ref AutoSaveBeforeRaid, nameof(AutoSaveBeforeRaid), false);
     }
 }

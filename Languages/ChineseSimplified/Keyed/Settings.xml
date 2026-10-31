@@ -11,4 +11,6 @@
 	<CoreSK_LogAllPatchOperations>记录所有已匹配的补丁操作</CoreSK_LogAllPatchOperations>
 	<CoreSK_LogAllPatchOperationsTip>启用并重启游戏后，此设置应自动关闭。</CoreSK_LogAllPatchOperationsTip>
 	<CoreSK_ErrorChecks>仅调试：检查重复组件及其他错误</CoreSK_ErrorChecks>
+	<CoreSK_AutoSaveBeforeRaid>袭击前自动存档</CoreSK_AutoSaveBeforeRaid>
+	<CoreSK_AutoSaveBeforeRaidTip>每次袭击事件执行前自动保存一次，便于在袭击结果不理想时从袭击发生前重新读档。</CoreSK_AutoSaveBeforeRaidTip>
 </LanguageData>

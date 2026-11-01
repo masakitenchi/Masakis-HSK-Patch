@@ -1,0 +1,22 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <CoreSKPatchManagedProject>true</CoreSKPatchManagedProject>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Core_SK_Patch.WoodenCart</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <CoreSKPatchSupportedVersions>1.7</CoreSKPatchSupportedVersions>
+
+    <!-- 默认与主 DLL 一样输出到 v<版本>/Assemblies。保留无共享文件时的回退。 -->
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' != ''">$(CoreSKPatchOutputDirectory)</OutputPath>
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' == ''">$(MSBuildThisFileDirectory)../../v$(RimWorldVersion)/Assemblies/</OutputPath>
+
+    <!-- 无共享文件时仍能解析引用。 -->
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == ''">1.7.4990-unstable</RimWorldReferenceVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == ''">3.0.0-rc.3</HarmonyVersion>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
+  </ItemGroup>
+</Project>

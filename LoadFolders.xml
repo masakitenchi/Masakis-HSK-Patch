@@ -46,6 +46,7 @@
 		<li IfModActiveAll="kentington.saveourship2,notfood.seedsplease">LoadOnDemand/Save Our Ship 2/LoadOnDemand/SeedsPlease</li>
 		<li IfModActive="VanillaExpanded.VNutrientE">LoadOnDemand/Vanilla Nutrient Paste Expanded</li>
 		<li IfModActive="vitech.materialsscience">LoadOnDemand/Material Science</li>
+		<li IfModActive="vitech.materialsscience">LoadOnDemand/Material Science/1.7</li>
 		<li IfModActive="aoba.motorization.engine">LoadOnDemand/Engine Industries</li>
 		<li IfModActive="garwel.celsius.sk">LoadOnDemand/Celsius_SK</li>
 		<!-- Functions Fully Integrated Into HSK-->

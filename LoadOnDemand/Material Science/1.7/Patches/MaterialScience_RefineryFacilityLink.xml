@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Patch>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="ElectrolyticRefinery"]</xpath>
+    <value Merge="true">
+      <statBases>
+        <WorkTableWorkSpeedFactor>1</WorkTableWorkSpeedFactor>
+      </statBases>
+      <comps>
+        <li Class="CompProperties_AffectedByFacilities">
+          <linkableFacilities>
+            <li>ElectricSmelter</li>
+          </linkableFacilities>
+        </li>
+      </comps>
+      <modExtensions>
+        <li Class="Core_SK_Patch.FacilityLink">
+          <unlockBy>
+            <SmeltMagnetite_HighTech>ElectricSmelter</SmeltMagnetite_HighTech>
+            <SmeltTitanomagnetite_HighTech>ElectricSmelter</SmeltTitanomagnetite_HighTech>
+            <SmeltKalcopyrite_HighTech>ElectricSmelter</SmeltKalcopyrite_HighTech>
+            <SmeltCassiterite_HighTech>ElectricSmelter</SmeltCassiterite_HighTech>
+            <SmeltGalena_HighTech>ElectricSmelter</SmeltGalena_HighTech>
+            <SmeltSphalerite_HighTech>ElectricSmelter</SmeltSphalerite_HighTech>
+            <SmeltBauxite_HighTech>ElectricSmelter</SmeltBauxite_HighTech>
+            <SmeltPentlandite_HighTech>ElectricSmelter</SmeltPentlandite_HighTech>
+            <SmeltScheelite_HighTech>ElectricSmelter</SmeltScheelite_HighTech>
+            <SmeltRutile_HighTech>ElectricSmelter</SmeltRutile_HighTech>
+            <SmeltCarnotite_HighTech>ElectricSmelter</SmeltCarnotite_HighTech>
+          </unlockBy>
+        </li>
+      </modExtensions>
+    </value>
+  </Operation>
+  <Operation Class="SK.PatchOperationReplaceExtended">
+    <xpath>Defs/ThingDef[defName="ElectricSmelter"]</xpath>
+    <value Merge="true">
+      <comps>
+        <li Class="CompProperties_Facility">
+          <maxSimultaneous>3</maxSimultaneous>
+          <maxDistance>8</maxDistance>
+        </li>
+      </comps>
+    </value>
+  </Operation>
+</Patch>

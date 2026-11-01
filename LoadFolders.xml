@@ -54,6 +54,7 @@
 		<li IfModActive="fxz.ratkinanomaly.update">LoadOnDemand/RatKinAnomalyPlus</li>
 		<li IfModActive="ludeon.rimworld.anomaly">LoadOnDemand/Anomaly</li>
 		<li IfModActive="smashphil.vehicleframework">LoadOnDemand/SmallCartDoors/1.7</li>
+		<li IfModActive="krwf.rimkata,krwf.rimkata_steam" IfModActiveAll="PeteTimesSix.SimpleSidearms">LoadOnDemand/SimpleSidearmsRimKata/1.7</li>
 		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK">LoadOnDemand/Dreams Outposts Expanded/Common</li>
 		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.biotech">LoadOnDemand/Dreams Outposts Expanded/Biotech</li>
 		<li IfModActiveAll="mjcg.DreamsOutposts,skyarkhangel.HSK,ludeon.rimworld.ideology">LoadOnDemand/Dreams Outposts Expanded/Ideology</li>

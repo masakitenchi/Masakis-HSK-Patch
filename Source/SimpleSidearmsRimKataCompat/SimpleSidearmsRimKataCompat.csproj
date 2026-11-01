@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <CoreSKPatchManagedProject>true</CoreSKPatchManagedProject>
+    <CoreSKPatchSupportedVersions>1.7</CoreSKPatchSupportedVersions>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>Core_SK_Patch.SimpleSidearmsRimKata</AssemblyName>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>$(MSBuildThisFileDirectory)../../LoadOnDemand/SimpleSidearmsRimKata/$(RimWorldVersion)/Assemblies/</OutputPath>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == ''">1.7.4990-unstable</RimWorldReferenceVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == ''">3.0.0-rc.3</HarmonyVersion>
+    <SimpleSidearmsAssemblyPath Condition="'$(SimpleSidearmsAssemblyPath)' == ''">$(MSBuildThisFileDirectory)../../../Simple Sidearms SK/Assemblies/SimpleSidearms.dll</SimpleSidearmsAssemblyPath>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
+    <Reference Include="SimpleSidearms">
+      <HintPath>$(SimpleSidearmsAssemblyPath)</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>

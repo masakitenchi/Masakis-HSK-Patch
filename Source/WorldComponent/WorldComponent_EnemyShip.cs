@@ -32,6 +32,8 @@ public class WorldComponent_EnemyShipTracker : WorldComponent
 
     #endregion
     public Dictionary<Faction, int> shipsByFaction = new();
+    public List<Faction> factions;
+    public List<int> ints;
 
     public WorldComponent_EnemyShipTracker(World world) : base(world)
     {
@@ -46,7 +48,7 @@ public class WorldComponent_EnemyShipTracker : WorldComponent
         Scribe_Values.Look(ref initialized, "enemyShipsInitialized", false);
         Scribe_Collections.Look(
             ref shipsByFaction, "shipsByFaction",
-            LookMode.Reference, LookMode.Value);
+            LookMode.Reference, LookMode.Value, ref factions, ref ints);
     }
 
     public override void FinalizeInit(bool fromLoad)

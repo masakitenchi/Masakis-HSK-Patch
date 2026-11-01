@@ -1,0 +1,33 @@
+<Project>
+  <PropertyGroup>
+    <CoreSKPatchRoot>$(MSBuildThisFileDirectory)</CoreSKPatchRoot>
+  </PropertyGroup>
+
+  <!-- Optional machine-local paths; keep this file out of version control. -->
+  <Import Project="$(CoreSKPatchRoot)Directory.Build.local.props"
+          Condition="Exists('$(CoreSKPatchRoot)Directory.Build.local.props')" />
+
+  <PropertyGroup>
+    <!-- RimWorldVersion is independent of the assembly/NuGet Version property.
+         Continue accepting the old command-line Version and GameVersion aliases. -->
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == '' and ('$(GameVersion)' == '1.5' or '$(GameVersion)' == '1.6' or '$(GameVersion)' == '1.7')">$(GameVersion)</RimWorldVersion>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == '' and ('$(Version)' == '1.5' or '$(Version)' == '1.6' or '$(Version)' == '1.7')">$(Version)</RimWorldVersion>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <RimWorldTargetFramework Condition="'$(RimWorldTargetFramework)' == '' and '$(RimWorldVersion)' == '1.7'">net10.0</RimWorldTargetFramework>
+    <RimWorldTargetFramework Condition="'$(RimWorldTargetFramework)' == ''">net48</RimWorldTargetFramework>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == '' and '$(RimWorldVersion)' == '1.7'">1.7.4990-unstable</RimWorldReferenceVersion>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == ''">$(RimWorldVersion).*</RimWorldReferenceVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == '' and '$(RimWorldVersion)' == '1.7'">3.0.0-rc.3</HarmonyVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == '' and '$(RimWorldVersion)' == '1.6'">2.4.*</HarmonyVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == ''">2.3.*</HarmonyVersion>
+
+    <RimWorldRoot Condition="'$(RimWorldRoot)' == ''">$([System.IO.Path]::GetFullPath('$(CoreSKPatchRoot)../..'))</RimWorldRoot>
+    <RimWorldModsRoot Condition="'$(RimWorldModsRoot)' == ''">$([MSBuild]::EnsureTrailingSlash('$(RimWorldRoot)'))Mods/</RimWorldModsRoot>
+    <CoreSKAssemblyPath Condition="'$(CoreSKAssemblyPath)' == ''">$(RimWorldModsRoot)Core_SK/Assemblies/Core_SK.dll</CoreSKAssemblyPath>
+    <CombatExtendedAssemblyPath Condition="'$(CombatExtendedAssemblyPath)' == ''">$(RimWorldModsRoot)CombatExtended/Assemblies/CombatExtended.dll</CombatExtendedAssemblyPath>
+
+    <!-- Projects may replace this with their own existing LoadOnDemand path.
+         Assign OutputPath in the csproj, before SDK output paths are calculated. -->
+    <CoreSKPatchOutputDirectory Condition="'$(CoreSKPatchOutputDirectory)' == ''">$(CoreSKPatchRoot)v$(RimWorldVersion)/Assemblies/</CoreSKPatchOutputDirectory>
+  </PropertyGroup>
+</Project>

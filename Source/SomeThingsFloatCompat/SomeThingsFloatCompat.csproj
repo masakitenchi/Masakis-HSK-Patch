@@ -1,20 +1,25 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version Condition="'$(Version)' == ''">1.7</Version>
-    <TargetFramework Condition="'$(Version)' == '1.7'">net10.0</TargetFramework>
-    <TargetFramework Condition="'$(Version)' != '1.7'">net48</TargetFramework>
+    <CoreSKPatchManagedProject>true</CoreSKPatchManagedProject>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == '' and ('$(Version)' == '1.6' or '$(Version)' == '1.7')">$(Version)</RimWorldVersion>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' != ''">$(CoreSKPatchOutputDirectory)</OutputPath>
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' == ''">$(MSBuildThisFileDirectory)../../v$(RimWorldVersion)/Assemblies/</OutputPath>
+    <TargetFramework Condition="'$(RimWorldVersion)' == '1.7'">net10.0</TargetFramework>
+    <TargetFramework Condition="'$(RimWorldVersion)' != '1.7'">net48</TargetFramework>
     <LangVersion>latest</LangVersion>
     <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
     <AssemblyName>Core_SK_Patch.SomeThingsFloatCompat</AssemblyName>
     <Deterministic>true</Deterministic>
     <DebugType>none</DebugType>
-    <RimWorldReferenceVersion Condition="'$(Version)' == '1.7'">1.7.4977-alpha.1</RimWorldReferenceVersion>
-    <RimWorldReferenceVersion Condition="'$(Version)' != '1.7'">$(Version).*</RimWorldReferenceVersion>
-    <HarmonyVersion Condition="'$(Version)' == '1.7'">3.0.0-rc.2</HarmonyVersion>
-    <HarmonyVersion Condition="'$(Version)' != '1.7'">2.3.*</HarmonyVersion>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == '' and '$(RimWorldVersion)' == '1.7'">1.7.4990-unstable</RimWorldReferenceVersion>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == ''">$(RimWorldVersion).*</RimWorldReferenceVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == '' and '$(RimWorldVersion)' == '1.7'">3.0.0-rc.3</HarmonyVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == ''">2.4.*</HarmonyVersion>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
     <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
     <Compile Include="..\Patches\SomeThingsFloatFishTrapCompat.cs" Link="SomeThingsFloatFishTrapCompat.cs" />
   </ItemGroup>

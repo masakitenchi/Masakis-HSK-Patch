@@ -1,14 +1,17 @@
 ﻿<?xml version="1.0" encoding="UTF-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <Version Condition="'$(Version)' == ''">1.7</Version>
-    <TargetFramework Condition="'$(Version)' != '1.7'">net48</TargetFramework>
-    <TargetFramework Condition="'$(Version)' == '1.7'">net10.0</TargetFramework>
+    <CoreSKPatchManagedProject>true</CoreSKPatchManagedProject>
+    <!-- Fallbacks allow this project to compile without the shared Directory files. -->
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == '' and ('$(Version)' == '1.5' or '$(Version)' == '1.6' or '$(Version)' == '1.7')">$(Version)</RimWorldVersion>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' != ''">$(CoreSKPatchOutputDirectory)</OutputPath>
+    <OutputPath Condition="'$(CoreSKPatchOutputDirectory)' == ''">$(MSBuildThisFileDirectory)../v$(RimWorldVersion)/Assemblies/</OutputPath>
+    <TargetFramework Condition="'$(RimWorldVersion)' != '1.7'">net48</TargetFramework>
+    <TargetFramework Condition="'$(RimWorldVersion)' == '1.7'">net10.0</TargetFramework>
     <OutputType>Library</OutputType>
-    <RuntimeIdentifiers>win;linux</RuntimeIdentifiers>
     <LangVersion>preview</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
-    <OutputPath>..\v$(Version)\Assemblies\</OutputPath>
     <AssemblyTitle>Core_SK_Patch</AssemblyTitle>
     <Product>Main</Product>
     <Copyright>Copyright ©  2024</Copyright>
@@ -25,18 +28,22 @@
     <DebugType>none</DebugType>
     <Optimize>true</Optimize>
   </PropertyGroup>
-  <PropertyGroup Condition="'$(Version)' == '1.5'">
+  <PropertyGroup Condition="'$(RimWorldVersion)' == '1.5'">
     <DefineConstants>$(DefineConstants);RW_1_5</DefineConstants>
   </PropertyGroup>
   <PropertyGroup>
-    <RimWorldReferenceVersion Condition="'$(Version)' == '1.6'">1.6.*</RimWorldReferenceVersion>
-    <RimWorldReferenceVersion Condition="'$(Version)' == '1.7'">1.7.4990-unstable</RimWorldReferenceVersion>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == '' and '$(RimWorldVersion)' == '1.7'">1.7.4990-unstable</RimWorldReferenceVersion>
+    <RimWorldReferenceVersion Condition="'$(RimWorldReferenceVersion)' == ''">$(RimWorldVersion).*</RimWorldReferenceVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == '' and '$(RimWorldVersion)' == '1.7'">3.0.0-rc.3</HarmonyVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == '' and '$(RimWorldVersion)' == '1.6'">2.4.*</HarmonyVersion>
+    <HarmonyVersion Condition="'$(HarmonyVersion)' == ''">2.3.*</HarmonyVersion>
+    <CoreSKAssemblyPath Condition="'$(CoreSKAssemblyPath)' == ''">$(MSBuildThisFileDirectory)../../Core_SK/Assemblies/Core_SK.dll</CoreSKAssemblyPath>
+    <CombatExtendedAssemblyPath Condition="'$(CombatExtendedAssemblyPath)' == ''">$(MSBuildThisFileDirectory)../../CombatExtended/Assemblies/CombatExtended.dll</CombatExtendedAssemblyPath>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Publicizer" Version="2" />
     <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
-    <PackageReference Include="Lib.Harmony" Version="2.4.*" ExcludeAssets="runtime" Condition="'$(Version)' == '1.6'" />
-    <PackageReference Include="Lib.Harmony" Version="3.0.0-rc.3" ExcludeAssets="runtime" Condition="'$(Version)' == '1.7'" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
   </ItemGroup>
   <ItemGroup>
     <Publicize Include="Assembly-CSharp" />
@@ -53,25 +60,26 @@
     <Compile Remove="Patches\SomeThingsFloatFishTrapCompat.cs" />
     <Compile Remove="SomeThingsFloatCompat\**" />
     <Compile Remove="SmallCartDoorCompat\**" />
+    <Compile Remove="SimpleSidearmsRimKataCompat\**" />
     <Compile Remove="ResearchReinvented\**" />
     <Compile Remove="RimThemesCharacterEditorCompat\**" />
     <Compile Remove="AnomalyCompat\**" />
   </ItemGroup>
-  <ItemGroup Condition="'$(Version)' == '1.5'">
+  <ItemGroup Condition="'$(RimWorldVersion)' == '1.5'">
     <!-- Fishing and water-body APIs are provided by Odyssey in RimWorld 1.6. -->
     <Compile Remove="Patches\Patch_TerraformWaterFish.cs" />
   </ItemGroup>
-  <ItemGroup Condition="'$(Version)' != '1.5'">
+  <ItemGroup Condition="'$(RimWorldVersion)' != '1.5'">
     <Compile Remove="Patches\Patch_GrowZoneMinfertility.cs" />
     <Compile Remove="Patches\SpecialDisplayStatsPatch.cs" />
   </ItemGroup>
   <ItemGroup>
     <Reference Include="CombatExtended">
-      <HintPath>..\..\CombatExtended\Assemblies\CombatExtended.dll</HintPath>
+      <HintPath>$(CombatExtendedAssemblyPath)</HintPath>
       <Private>False</Private>
     </Reference>
     <Reference Include="Core_SK">
-      <HintPath>..\..\Core_SK\Assemblies\Core_SK.dll</HintPath>
+      <HintPath>$(CoreSKAssemblyPath)</HintPath>
       <Private>False</Private>
     </Reference>
   </ItemGroup>

@@ -1,0 +1,43 @@
+<Project>
+  <!-- Opt in from a csproj with CoreSKPatchManagedProject=true.
+       Older projects retain their own output and package settings. -->
+  <PropertyGroup Condition="'$(CoreSKPatchManagedProject)' == 'true'">
+    <CoreSKPatchSupportedVersions Condition="'$(CoreSKPatchSupportedVersions)' == ''">1.5;1.6;1.7</CoreSKPatchSupportedVersions>
+    <OutputType>Library</OutputType>
+    <LangVersion>latest</LangVersion>
+    <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <Deterministic>true</Deterministic>
+    <DebugType>none</DebugType>
+    <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
+    <DefaultItemExcludes>$(DefaultItemExcludes);**/bin/**;**/obj/**</DefaultItemExcludes>
+    <DefineConstants Condition="'$(RimWorldVersion)' == '1.5'">$(DefineConstants);RW_1_5</DefineConstants>
+    <DefineConstants Condition="'$(RimWorldVersion)' == '1.6'">$(DefineConstants);RW_1_6</DefineConstants>
+    <DefineConstants Condition="'$(RimWorldVersion)' == '1.7'">$(DefineConstants);RW_1_7</DefineConstants>
+  </PropertyGroup>
+
+  <ItemGroup Condition="'$(CoreSKPatchManagedProject)' == 'true'">
+    <!-- A nested project owns its source tree, even when newly added. -->
+    <_CoreSKPatchChildProject Include="$(MSBuildProjectDirectory)/**/*.csproj"
+                              Exclude="$(MSBuildProjectFullPath);**/obj/**;**/bin/**" />
+    <Compile Remove="@(_CoreSKPatchChildProject->'%(RootDir)%(Directory)**/*.cs')" />
+    <Compile Remove="**/obj/**/*.cs;**/bin/**/*.cs" />
+  </ItemGroup>
+
+  <Target Name="ValidateCoreSKPatchBuild" BeforeTargets="PrepareForBuild"
+          Condition="'$(CoreSKPatchManagedProject)' == 'true' and '$(DesignTimeBuild)' != 'true'">
+    <Error Condition="!$([System.String]::Copy(';$(CoreSKPatchSupportedVersions);').Contains(';$(RimWorldVersion);'))"
+           Text="$(MSBuildProjectName) does not support RimWorld $(RimWorldVersion). Supported versions: $(CoreSKPatchSupportedVersions)." />
+    <Error Condition="'$(TargetFramework)' != '$(RimWorldTargetFramework)'"
+           Text="TargetFramework $(TargetFramework) does not match RimWorld $(RimWorldVersion) ($(RimWorldTargetFramework))." />
+  </Target>
+
+  <Target Name="PrintCoreSKPatchBuildConfiguration">
+    <Message Importance="high" Text="Project=$(MSBuildProjectName); Managed=$(CoreSKPatchManagedProject); RimWorldVersion=$(RimWorldVersion); TargetFramework=$(TargetFramework); AssemblyName=$(AssemblyName)" />
+    <Message Importance="high" Text="OutputPath=$(OutputPath); IntermediateOutputPath=$(IntermediateOutputPath)" />
+    <Message Importance="high" Text="TargetPath=$(TargetPath)" />
+    <Message Importance="high" Text="RimWorldReferenceVersion=$(RimWorldReferenceVersion); HarmonyVersion=$(HarmonyVersion); RimWorldRoot=$(RimWorldRoot)" />
+  </Target>
+</Project>

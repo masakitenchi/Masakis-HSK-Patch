@@ -1,63 +1,71 @@
-﻿<Project Sdk="Microsoft.NET.Sdk">
+<Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <TargetFramework>net48</TargetFramework>
+    <CoreSKPatchManagedProject>true</CoreSKPatchManagedProject>
+    <CoreSKPatchSupportedVersions>1.6;1.7</CoreSKPatchSupportedVersions>
+    <RimWorldVersion Condition="'$(RimWorldVersion)' == ''">1.7</RimWorldVersion>
+    <TargetFramework>$(RimWorldTargetFramework)</TargetFramework>
     <OutputType>Library</OutputType>
-    <RuntimeIdentifiers>win;linux</RuntimeIdentifiers>
-    <GameVersion Condition="'$(GameVersion)' == ''">1.6</GameVersion>
-    <CoreSKPatchRoot>$([System.IO.Path]::GetFullPath('$(MSBuildProjectDirectory)\..\..'))</CoreSKPatchRoot>
-    <RimWorldRoot>$([System.IO.Path]::GetFullPath('$(CoreSKPatchRoot)\..\..'))</RimWorldRoot>
-    <SteamAppsRoot>$([System.IO.Path]::GetFullPath('$(CoreSKPatchRoot)\..\..\..\..'))</SteamAppsRoot>
-    <SOS2Root Condition="'$(SOS2Root)' == ''">$(SteamAppsRoot)\workshop\content\294100\1909914131</SOS2Root>
-    <RimatomicsRoot Condition="'$(RimatomicsRoot)' == ''">$(RimWorldRoot)\Mods\Rimatomics_SK</RimatomicsRoot>
-    <OutputPath>$(CoreSKPatchRoot)\v$(GameVersion)\AssembliesCompat</OutputPath>
+    <AssemblyName>SOS2Compat</AssemblyName>
+    <!-- 兼容程序集必须放 AssembliesCompat：Main.cs 用 AppDomain.Load(byte[]) 从这里加载，
+         放进常规 Assemblies 会与 Combat Extended 的同名 SOS2Compat 冲突被跳过。 -->
+    <OutputPath>$(CoreSKPatchRoot)v$(RimWorldVersion)/AssembliesCompat/</OutputPath>
     <LangVersion>preview</LangVersion>
     <GenerateAssemblyInfo>false</GenerateAssemblyInfo>
     <AssemblyTitle>SOS2Compat</AssemblyTitle>
     <Product>SOS2Compat</Product>
     <Copyright>Copyright ©  2023</Copyright>
-    <Deterministic>true</Deterministic>
     <AssemblyVersion>1.0.0.0</AssemblyVersion>
     <FileVersion>1.0.0.0</FileVersion>
-    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <Deterministic>true</Deterministic>
     <Optimize>true</Optimize>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>none</DebugType>
+    <SOS2Root Condition="'$(SOS2Root)' == ''">$(RimWorldModsRoot)..\..\..\workshop\content\294100\1909914131</SOS2Root>
+    <RimatomicsRoot Condition="'$(RimatomicsRoot)' == ''">$(RimWorldModsRoot)Rimatomics_SK</RimatomicsRoot>
+    <StratumAssemblyPath Condition="'$(StratumAssemblyPath)' == ''">$(RimWorldModsRoot)Core_SK_Stratum\1.6\Assemblies\SolarWeb.Stratum.dll</StratumAssemblyPath>
+    <CoreSKPatchAssemblyPath Condition="'$(CoreSKPatchAssemblyPath)' == ''">$(CoreSKPatchRoot)v$(RimWorldVersion)\Assemblies\Core_SK_Patch.dll</CoreSKPatchAssemblyPath>
   </PropertyGroup>
   <ItemGroup>
     <Publicize Include="ShipsHaveInsides;Assembly-CSharp" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="Replacement\" />
-    <Compile Remove="Projectile\Projectile_ExplosiveShipCombatKinetic.cs" Condition="'$(GameVersion)' != '1.6'" />
+    <!-- 1.6 专属：1.6 用自带的 Projectile 补丁，1.5/1.7 不需要 -->
+    <Compile Remove="Projectile\Projectile_ExplosiveShipCombatKinetic.cs" Condition="'$(RimWorldVersion)' != '1.6'" />
+    <!-- 1.6 起改由游戏自身处理穿梭机转换 -->
+    <Compile Remove="Comp\CompShuttleStuff.cs" Condition="'$(RimWorldVersion)' == '1.6'" />
+    <!-- Harmony.cs 依赖 Replacement\ 里的 CompBecomePawn/CompBecomeBuilding，那两个文件从不参与编译 -->
+    <Compile Remove="Harmony.cs" />
     <Compile Remove="Replacement\CompBecomeBuilding.cs" />
     <Compile Remove="Replacement\CompBecomePawn.cs" />
     <Compile Remove="Replacement\CompProperties_BecomeBuilding.cs" />
     <Compile Remove="Replacement\CompProperties_BecomePawn.cs" />
-    <Compile Remove="Harmony.cs" Condition="'$(GameVersion)' == '1.6'" />
-    <Compile Remove="Comp\CompShuttleStuff.cs" Condition="'$(GameVersion)' == '1.6'" />
-    <Compile Remove="Rimatomics\**" Condition="'$(GameVersion)' != '1.6'" />
-    <Compile Remove="Heat\**" Condition="'$(GameVersion)' != '1.6'" />
-    <Compile Remove="Combat\**" Condition="'$(GameVersion)' != '1.6'" />
-    <Compile Remove="Ocean\**" Condition="'$(GameVersion)' != '1.6'" />
+    <!-- Ocean / Rimatomics / Heat / Combat 只在 1.5 缺席（1.6 与 1.7 均启用） -->
+    <Compile Remove="Rimatomics\**" Condition="'$(RimWorldVersion)' == '1.5'" />
+    <Compile Remove="Heat\**" Condition="'$(RimWorldVersion)' == '1.5'" />
+    <Compile Remove="Combat\**" Condition="'$(RimWorldVersion)' == '1.5'" />
+    <Compile Remove="Ocean\**" Condition="'$(RimWorldVersion)' == '1.5'" />
   </ItemGroup>
   <ItemGroup>
-    <Reference Include="SolarWeb.Stratum" Condition="'$(GameVersion)' == '1.6'">
-      <HintPath>$(RimWorldRoot)\Mods\Core_SK_Stratum\1.6\Assemblies\SolarWeb.Stratum.dll</HintPath>
-      <Private>False</Private>
-    </Reference>
     <Reference Include="ShipsHaveInsides">
-      <HintPath>$(SOS2Root)\$(GameVersion)\Assemblies\ShipsHaveInsides.dll</HintPath>
+      <HintPath>$(SOS2Root)\$(RimWorldVersion)\Assemblies\ShipsHaveInsides.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Rimatomics" Condition="'$(GameVersion)' == '1.6'">
+    <Reference Include="Rimatomics" Condition="'$(RimWorldVersion)' != '1.5'">
       <HintPath>$(RimatomicsRoot)\Assemblies\Rimatomics.dll</HintPath>
       <Private>False</Private>
     </Reference>
-    <Reference Include="Core_SK_Patch">
-      <HintPath>$(CoreSKPatchRoot)\v$(GameVersion)\Assemblies\Core_SK_Patch.dll</HintPath>
+    <Reference Include="SolarWeb.Stratum" Condition="'$(RimWorldVersion)' != '1.5'">
+      <HintPath>$(StratumAssemblyPath)</HintPath>
       <Private>False</Private>
     </Reference>
-    <PackageReference Include="Krafs.Publicizer" Version="2.2.1" />
-    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(GameVersion).*" />
-    <PackageReference Include="Lib.Harmony" Version="2.3.*" ExcludeAssets="runtime" />
+    <Reference Include="Core_SK_Patch">
+      <HintPath>$(CoreSKPatchAssemblyPath)</HintPath>
+      <Private>False</Private>
+    </Reference>
+    <PackageReference Include="Krafs.Publicizer" Version="2" />
+    <PackageReference Include="Krafs.Rimworld.Ref" Version="$(RimWorldReferenceVersion)" PrivateAssets="all" ExcludeAssets="runtime" />
+    <PackageReference Include="Lib.Harmony" Version="$(HarmonyVersion)" ExcludeAssets="runtime" />
   </ItemGroup>
 </Project>

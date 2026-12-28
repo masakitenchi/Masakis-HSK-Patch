@@ -6,11 +6,17 @@ namespace Core_SK_Patch;
 public class WorldComponent_EnemyShipTracker : WorldComponent
 {
     #region Harmony
-    [HarmonyPatch(typeof(SK.Events.Building_EnemyShipPart), nameof(SK.Events.Building_EnemyShipPart.SpawnSetup))]
+    // Core_SK 1.7 removed Building_EnemyShipPart.shipDestroyedByForce; hook Destroy instead.
+    [HarmonyPatch(typeof(SK.Events.Building_EnemyShipPart), nameof(SK.Events.Building_EnemyShipPart.Destroy))]
     [HarmonyPostfix]
-    public static void RegisterShip(SK.Events.Building_EnemyShipPart __instance)
+    public static void OnShipPartDestroyed(SK.Events.Building_EnemyShipPart __instance, DestroyMode mode)
     {
-        Find.World.GetComponent<WorldComponent_EnemyShipTracker>().Register(__instance);
+        // Vanish: the ship leaves normally after unloading its crew (EnemyShipOutcome) - not a kill.
+        if (mode == DestroyMode.Vanish || mode == DestroyMode.WillReplace)
+            return;
+
+        Find.World?.GetComponent<WorldComponent_EnemyShipTracker>()
+            ?.ShipDestoyedByForce(__instance.Faction ?? __instance.parms?.faction);
     }
 
     [HarmonyPatch(typeof(IncidentWorker_PawnsArrive), "CandidateFactions", new[] { typeof(IncidentParms), typeof(bool) })]
@@ -83,10 +89,5 @@ public class WorldComponent_EnemyShipTracker : WorldComponent
 
     }
 
-    public void Register(SK.Events.Building_EnemyShipPart ship)
-    {
-        ship.shipDestroyedByForce -= ShipDestoyedByForce;
-        ship.shipDestroyedByForce += ShipDestoyedByForce;
-    }
 
 }

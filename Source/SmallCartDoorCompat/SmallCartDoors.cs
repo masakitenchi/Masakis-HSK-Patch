@@ -27,7 +27,9 @@ public static class CartDoorRules
         && !door.IsForbidden(Faction.OfPlayer);
 }
 
+#pragma warning disable CS0618 // 1.7 里 CalculatePathCostFor 标了 Obsolete，但仍带 VehicleDef/Map，是唯一能拿到载具与地图的入口
 [HarmonyPatch(typeof(VehiclePathGrid), nameof(VehiclePathGrid.CalculatePathCostFor))]
+#pragma warning restore CS0618
 public static class CartDoorPathCost
 {
     [HarmonyPostfix]
@@ -40,7 +42,7 @@ public static class CartDoorPathCost
             && customCost >= VehiclePathGrid.ImpassableCost) return;
 
         var terrain = map.terrainGrid.TerrainAt(cell);
-        if (terrain == null || !VehiclePathGrid.PassableTerrainCost(vehicleDef, terrain, out int cost)) return;
+        if (terrain == null || !VehiclePathGrid.PassableTerrainCost(vehicleDef, terrain, out int cost, null)) return;
         int thingsCost = 0;
         lock (map.thingGrid)
         {
@@ -49,7 +51,7 @@ public static class CartDoorPathCost
                 if (thing == null || !thing.Spawned || thing.Destroyed || thing is VehiclePawn) continue;
                 // Only the already-open door gets an exception; overlapping obstacles still block.
                 int itemCost = thing == door ? Math.Max(0, door.def.pathCost)
-                    : VehiclePathGrid.ThingCostOf(vehicleDef, thing.def);
+                    : VehiclePathGrid.ThingCostOf(vehicleDef, thing.def, null);
                 if (itemCost >= VehiclePathGrid.ImpassableCost) return;
                 thingsCost = Math.Max(thingsCost, itemCost);
             }
@@ -100,7 +102,7 @@ public static class RefreshCartDoors
             var data = mapping[def];
             if (data?.VehiclePathGrid == null || !data.VehiclePathGrid.Enabled) continue;
             data.VehiclePathGrid.RecalculatePerceivedPathCostUnderRect(__instance.OccupiedRect());
-            data.ReachabilityData?.reachability.ClearCache();
+            data.VehicleReachability?.ClearCache();
         }
     }
 }
